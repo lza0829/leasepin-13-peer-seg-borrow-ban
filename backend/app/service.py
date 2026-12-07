@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 
 from app.db import connect, rows
+from app.modules.邻段禁借址 import seg_borrow_gate
 
 
 def _next(con, prefix: str) -> str:
@@ -40,6 +41,9 @@ def 列表(名: str) -> list[dict]:
         "续命轨": "续命轨",
         "争址阱": "争址阱",
         "主机谱": "主机谱",
+        "段水位": "段水位",
+        "禁借证": "禁借证",
+        "水位轨": "水位轨",
     }.get(名)
     if not table:
         return []
@@ -53,12 +57,19 @@ def 址核位() -> dict:
     g = 址况览()
     半截 = g["砍半脏"]
     齐 = (not 半截) and g["段开"] > 0 and g["牒活"] > 0 and g["机在"] > 0
+    闸 = seg_borrow_gate.闸核位()
     return {
         "核对位": "通过" if 齐 else "未齐",
         "段开": g["段开"],
         "牒活": g["牒活"],
         "机在": g["机在"],
         "砍半脏": 半截,
+        # 址核位列：甲段已用、乙段已用、禁借证有无（网段匣主写，租牒本/发现笺/址笺眉旁听）
+        "权威轴": 闸["权威轴"],
+        "甲段已用": 闸["甲段已用"],
+        "乙段已用": 闸["乙段已用"],
+        "禁借证有无": 闸["禁借证有无"],
+        "残证": 闸["残证"],
     }
 
 
@@ -71,6 +82,7 @@ def 址面卸净() -> dict:
     con.execute("UPDATE 元 SET 值='10' WHERE 键='下一址'")
     con.commit()
     con.close()
+    seg_borrow_gate.闸卸净()
     return {"ok": True, "牒活": 0, "机在": 0}
 
 

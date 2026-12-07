@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 
 from app.db import connect, data_dir
+from app.modules.邻段禁借址 import seg_borrow_gate
 
 
 DDL = """
@@ -33,6 +34,7 @@ def 初始化库() -> None:
     data_dir().mkdir(parents=True, exist_ok=True)
     con = connect()
     con.executescript(DDL)
+    seg_borrow_gate.初始化闸(con)
     if not con.execute("SELECT 1 FROM 元 WHERE 键='序号'").fetchone():
         con.execute("INSERT INTO 元(键,值) VALUES('序号','0')")
     if not con.execute("SELECT 1 FROM 元 WHERE 键='砍半脏'").fetchone():

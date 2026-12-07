@@ -163,3 +163,31 @@ td { color: var(--ink); }
   background: #12181a;
 }
 .核格 .cell strong { color: var(--teal); }
+
+.gate {
+  border: 1px dashed var(--teal-dim);
+  border-radius: 10px;
+  padding: 0.7rem 0.8rem;
+  margin-bottom: 0.8rem;
+  background: #10201e;
+}
+.gate-title {
+  color: var(--sand);
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.04em;
+}
+table.ledger {
+  max-height: 320px;
+  display: block;
+  overflow-y: auto;
+}
+table.ledger thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+table.ledger thead th {
+  background: #1d272b;
+}
